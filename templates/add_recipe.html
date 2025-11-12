@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Recipe | MealBot</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #D9EAFD, #5fae9d);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 6px 16px rgba(69, 123, 157, 0.25);
+      border: 3px solid #335c53;
+      padding: 30px;
+      width: 450px;
+      text-align: center;
+    }
+    .btn-primary {
+      background-color: #335c53;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 25px;
+      transition: 0.3s;
+    }
+    .btn-primary:hover {
+      background-color: #76C7C0;
+      transform: scale(1.03);
+    }
+    select, textarea, input {
+      border: 2px solid #335c53;
+      border-radius: 10px;
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 8px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h3>Add a New Recipe</h3>
+    <form method="POST" action="/add_recipe">
+      <input type="text" name="name" placeholder="Recipe Name" required>
+      <textarea name="ingredients" placeholder="List ingredients..." required></textarea>
+      <textarea name="instructions" placeholder="Cooking Instructions"></textarea>
+      <input type="text" name="cuisine" placeholder="Cuisine (e.g. Indian, South Indian)">
+      <select name="health_tags">
+        <option value="">Select Health Tag (optional)</option>
+        {% for tag in health_options %}
+          <option value="{{ tag }}">{{ tag }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-primary mt-3">Add Recipe</button>
+    </form>
+    <a href="/" class="btn btn-link mt-2">← Back to Home</a>
+  </div>
+</body>
+</html>

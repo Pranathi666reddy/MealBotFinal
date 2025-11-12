@@ -1,0 +1,178 @@
+<!-- templates/results.html -->
+<!doctype html>
+<html>
+<head>
+  <title>MealBot | Recipe Recommendations</title>
+  <link rel="stylesheet"
+        href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    /* === Pastel Theme Styling === */
+    body {
+      background: linear-gradient(135deg, #D9EAFD, #5fae9d);
+      font-family: 'Poppins', sans-serif;
+      color: #2F3E46;
+      margin: 0;
+      padding: 0;
+    }
+
+    h3 {
+      font-weight: 600;
+      color: #0b0b0b;
+    }
+
+    .card {
+      background-color: #5fae9d;
+      border: 3px solid #335c53;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(69, 123, 157, 0.15);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(69, 123, 157, 0.25);
+      border-color: #85b4ab;
+    }
+
+    .card-body {
+      background-color: #ffffff;
+      padding: 20px;
+    }
+
+    .card-title {
+      color: #1D3557;
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .instructions {
+      font-size: 0.9rem;
+      color: #3A4A57;
+    }
+
+    strong {
+      color: #1D3557;
+    }
+
+    .btn-outline-primary {
+      color: #1D3557;
+      border-color: #76C7C0;
+      transition: 0.3s;
+    }
+
+    .btn-outline-primary:hover {
+      background-color: #76C7C0;
+      color: white;
+    }
+
+    .btn-secondary {
+      background-color: white;
+      border: 2px solid #335c53;
+      color: #1D3557;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn-secondary:hover {
+      background-color: #335c53;
+      color: #fff;
+      transform: scale(1.03);
+    }
+
+    .container {
+      margin-top: 40px;
+    }
+
+    /* Scrollbar aesthetic */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #A8DADC;
+      border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #76C7C0;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #d3f8e2;
+      color: #1D3557;
+      padding: 3px 8px;
+      border-radius: 10px;
+      margin: 3px 2px;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+
+<body class="p-4">
+  <div class="container">
+    <h3 class="mb-4">Recommended Recipes {% if health_sel %} ({{ health_sel }}) {% endif %}</h3>
+
+    {% if recipes|length == 0 %}
+      <div class="alert alert-warning">No matching recipes found. Try different ingredients.</div>
+    {% else %}
+      <div class="row">
+        {% for r in recipes[:3] %}
+        <div class="col-md-4 mb-4">
+          <div class="card">
+            <div class="card-body">
+
+              <h5 class="card-title">
+                {{ r.get('TranslatedRecipeName') or r.get('RecipeName') or "Unnamed Recipe" }}
+              </h5>
+
+              {% if r.get('Cuisine') %}
+                <p><strong>Cuisine:</strong> {{ r.get('Cuisine') }}</p>
+              {% endif %}
+
+              <p><strong>Ingredients:</strong><br>
+                {{ r.get('Cleaned-Ingredients') or r.get('TranslatedIngredients') or "No ingredients listed." }}
+              </p>
+
+              {% if r.get('TranslatedInstructions') and r.get('TranslatedInstructions') != 'nan' %}
+                <p class="instructions">
+                  <strong>Instructions:</strong><br>
+                  {{ (r.get('TranslatedInstructions') | string)[:250] }}
+                  {% if (r.get('TranslatedInstructions') | string)|length > 250 %}...{% endif %}
+                </p>
+              {% elif r.get('Instructions') and r.get('Instructions') != 'nan' %}
+                <p class="instructions">
+                  <strong>Instructions:</strong><br>
+                  {{ (r.get('Instructions') | string)[:250] }}
+                  {% if (r.get('Instructions') | string)|length > 250 %}...{% endif %}
+                </p>
+              {% endif %}
+
+              {% if r.get('URL') %}
+                <a href="{{ r.get('URL') }}" target="_blank" class="btn btn-sm btn-outline-primary mb-2">
+                  🍽 View Full Recipe / Watch Video
+                </a><br>
+              {% endif %}
+
+              {% if r.get('Health_Tags') %}
+                <p><strong>Health tags:</strong><br>
+                  {% for tag in r.get('Health_Tags').split(',') %}
+                    <span class="tag">{{ tag.strip() }}</span>
+                  {% endfor %}
+                </p>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="text-center mt-4">
+      <a href="/" class="btn btn-secondary">← Back to Search</a>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MealBot</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+  <!-- Pastel green-blue theme -->
+  <style>
+    body {
+      background: linear-gradient(135deg, #D9EAFD, #5fae9d);
+      font-family: 'Poppins', sans-serif;
+      color: #1D3557;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .main-box {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      box-shadow: 0 6px 16px rgba(69, 123, 157, 0.25);
+      border: 3px solid #335c53;
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .main-box:hover {
+      box-shadow: 0 8px 18px rgba(69, 123, 157, 0.35);
+      border-color: #85b4ab;
+      transform: scale(1.01);
+    }
+
+    h2 {
+      font-weight: 700;
+      color: #0b0b0b;
+      margin-bottom: 5px;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      color: #335c53;
+      margin-bottom: 25px;
+      font-style: italic;
+      letter-spacing: 0.5px;
+    }
+
+    label {
+      font-weight: 500;
+      color: #1D3557;
+    }
+
+    .form-control {
+      border: 2px solid #335c53;
+      border-radius: 10px;
+      background-color: #F8FDFD;
+      transition: 0.3s;
+    }
+
+    .form-control:focus {
+      border-color: #76C7C0;
+      box-shadow: none;
+      background-color: #EAF9F8;
+    }
+
+    .btn-primary {
+      background-color: #335c53;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      transition: 0.3s;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .btn-primary:hover {
+      background-color: #76C7C0;
+      color: #fff;
+      transform: scale(1.03);
+    }
+
+    .alert {
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    a {
+      text-decoration: none;
+      color: #1D3557;
+      font-weight: 600;
+    }
+
+    a:hover {
+      color: #335c53;
+    }
+
+    /* Optional scrollbar to match theme */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #76C7C0;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5fae9d;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔹 Flash messages (e.g., Login success, Signup error, etc.) -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} text-center m-2">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <!-- 🔹 Login / Signup / Logout Navigation -->
+  <div class="text-center mb-3">
+    {% if username %}
+      <p>
+        Welcome, <strong>{{ username }}</strong> |
+        <a href="/add_recipe">Add Recipe</a> |
+        <a href="/logout" class="text-danger">Logout</a>
+      </p>
+    {% else %}
+      <p>
+        <a href="/login">Login</a> |
+        <a href="/signup">Signup</a>
+      </p>
+    {% endif %}
+  </div>
+
+  <!-- 🔹 Main MealBot Search Box -->
+  <div class="main-box">
+    <h2>MealBot</h2>
+    <p class="tagline">Smarter meals. Simpler lives.</p>
+
+    {% if message %}
+      <div class="alert alert-warning">{{ message }}</div>
+    {% endif %}
+
+    <form method="post" action="/">
+      <div class="form-group text-left">
+        <label for="ingredients">Enter ingredients (comma separated)</label>
+        <input type="text" class="form-control" name="ingredients" id="ingredients"
+               placeholder="e.g. tomato, onion, rice" required>
+      </div>
+
+      <div class="form-group text-left">
+        <label for="health_condition">Health Condition (optional)</label>
+        <select id="health_condition" name="health_condition" class="form-control">
+          <option value="">-- None --</option>
+          {% for tag in health_options %}
+            <option value="{{ tag }}">{{ tag }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button class="btn btn-primary mt-3" type="submit">Get Recommendations</button>
+    </form>
+  </div>
+
+</body>
+</html>
